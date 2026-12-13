@@ -24,16 +24,11 @@ CLI-инструмент переводит учебный конфигурац�
 - `cli.py` — ключи `--input`, `--output`.
 
 ## Сборка и тесты
-```
 pip install -r requirements.txt
 make test
 make run IN=examples/network.conf OUT=out.xml
-```
 
 ## Примеры
 `examples/network.conf` (сеть), `examples/game.conf` (игра),
 `examples/school.conf` (расписание).
-
-```
 python -m confxml --input examples/school.conf --output school.xml
-```
