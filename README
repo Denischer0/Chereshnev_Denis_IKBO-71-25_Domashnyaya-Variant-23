@@ -1,0 +1,39 @@
+# confxml — вариант 23
+
+## Общее описание
+CLI-инструмент переводит учебный конфигурационный язык в XML.
+Вход — файл (`--input`), выход — XML-файл (`--output`).
+Разбор выполняется библиотекой [lark](https://github.com/lark-parser/lark).
+Синтаксические и семантические ошибки печатаются в stderr, код возврата 1.
+
+## Синтаксис
+- Комментарии: `{{! ... }}` (многострочные).
+- Числа: `0[xX][0-9a-fA-F]+` (в XML выводятся десятичными).
+- Массивы: `#( v, v, ... )`.
+- Словари: `$[ имя : v, имя : v, ... ]`.
+- Имена: `[_a-zA-Z][_a-zA-Z0-9]*`.
+- Объявление константы: `def имя = значение`.
+- Вычисление (инфиксная форма): `|имя + 0x1|`; операции `+`, `-`, `mod(a, b)`.
+
+Программа — последовательность `def` и значений; значения попадают в
+корневой элемент `<config>`, `def` в вывод не попадает.
+
+## Модули (src/confxml)
+- `grammar.py` — грамматика; `parser.py` — разбор в AST;
+- `evaluator.py` — вычисление констант; `xmlout.py` — вывод XML;
+- `cli.py` — ключи `--input`, `--output`.
+
+## Сборка и тесты
+```
+pip install -r requirements.txt
+make test
+make run IN=examples/network.conf OUT=out.xml
+```
+
+## Примеры
+`examples/network.conf` (сеть), `examples/game.conf` (игра),
+`examples/school.conf` (расписание).
+
+```
+python -m confxml --input examples/school.conf --output school.xml
+```
